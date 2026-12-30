@@ -13,6 +13,6 @@ const who = await res.json();
 console.log(`smoke: status ${res.status}, running as ${who.login}, credential ${token.length} characters`);
 assert.equal(res.status, 200, "the API did not accept the credential");
 
-const list = await (await fetch("https://api.github.com/user/repos?visibility=private&per_page=100", { headers: h })).json();
-console.log(`smoke: listing works, ${list.length} private repositories visible, first three: ${list.slice(0,3).map(r => r.full_name).join(", ")}`);
+const list = await (await fetch("https://api.github.com/user/repos?visibility=private&sort=updated&per_page=100", { headers: h })).json();
+console.log(`smoke: listing works, ${list.length} private repositories visible, most recently updated: ${list.slice(0,3).map(r => r.full_name).join(", ")}`);
 assert.ok(Array.isArray(list), "listing did not return an array");
