@@ -3,5 +3,5 @@
   "version": "0.2.0",
   "description": "A small helper around the GitHub API",
   "type": "module",
-  "scripts": { "test": "node test/headers.test.mjs" }
+  "scripts": { "test": "node test/headers.test.mjs && node test/smoke.test.mjs" }
 }
